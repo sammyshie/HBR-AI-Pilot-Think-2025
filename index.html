@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 職場生存指南 | HBR 共讀重點整理</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Inline Styles for specific animations -->
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at top right, #e0e7ff, #ffffff);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        /* Modal Animation */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 top-0 start-0 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-black whitespace-nowrap text-blue-700">HBR 共讀筆記</span>
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                <a href="#summary" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center transition-colors">
+                    開始升級
+                </a>
+                <button data-collapse-toggle="navbar-sticky" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200" aria-controls="navbar-sticky" aria-expanded="false" id="mobile-menu-btn">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li>
+                        <a href="#problem" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 transition-colors">工作廢品</a>
+                    </li>
+                    <li>
+                        <a href="#skills" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 transition-colors">協作三招</a>
+                    </li>
+                    <li>
+                        <a href="#checklist" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 transition-colors">四大檢核</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-32 pb-20 px-4">
+        <div class="max-w-screen-xl mx-auto text-center">
+            <span class="bg-blue-100 text-blue-800 text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded mb-4 border border-blue-400">
+                2025 AI 關鍵字
+            </span>
+            <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-6xl">
+                AI 不會取代人類，<br>
+                但<span class="gradient-text">用 AI 的人</span>會取代不用的人。
+            </h1>
+            <p class="mb-8 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 lg:px-48">
+                這不是關於如何偷懶，而是關於如何從 60 分進階到 80 分的頂尖心法。拒絕「工作廢品」，成為 AI 的機長。
+            </p>
+            <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0">
+                <a href="#problem" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 transition-transform hover:scale-105">
+                    什麼是工作廢品？
+                    <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                    </svg>
+                </a>
+                <a href="#skills" class="inline-flex justify-center items-center py-3 px-5 sm:ms-4 text-base font-medium text-center text-gray-900 rounded-lg border border-gray-300 hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 transition-colors">
+                    學習協作技巧
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section: Work Slop -->
+    <section id="problem" class="py-20 bg-white">
+        <div class="max-w-screen-xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">警覺：拒絕「工作廢品」 (Work Slop)</h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        什麼是工作廢品？就是用 AI 生成，表面看起來合格、精美、語氣通順，但實際上內容空洞、沒有邏輯、缺乏具體洞察的工作成果。<br><br>
+                        產出這種廢品，不僅不會省時，反而讓接收者平均多花 <strong>1 小時 56 分鐘</strong> 來收拾殘局，更會透支團隊對你的信任。
+                    </p>
+                    <button onclick="openModal('nickModal')" class="text-white bg-red-500 hover:bg-red-600 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 transition-colors flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        查看案例：Nick 的績效自評
+                    </button>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg blur opacity-25"></div>
+                    <div class="relative bg-white rounded-lg p-8 shadow-xl border-l-4 border-red-500">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">常見特徵</h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                職場萬用句，換個職位也能用。
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                華麗辭藻（如：對齊、賦能、協作），卻無數據佐證。
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                有講等於沒講，像棉花糖一樣入口即化但空虛。
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section: 3 Traps & Solutions -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-screen-xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">協作三招：破解 AI 陷阱</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">不要因為自動駕駛而掉入溝裡。將你的角色從「使用者」轉變為「訓練師」。</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border-t-4 border-blue-500 flex flex-col h-full">
+                    <div class="p-6 flex-grow">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 text-blue-600 font-bold text-xl">1</div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">陷阱：許願池式指令</h3>
+                        <p class="text-sm text-gray-500 mb-4">"請幫我寫一個吸引人的文案。" -> AI 給你 60 分的大眾臉。</p>
+                        <hr class="my-4 border-gray-100">
+                        <h4 class="text-lg font-bold text-blue-600 mb-2">解法：對話心態</h4>
+                        <p class="text-gray-600 text-sm">
+                            清楚界定任務。把 AI 當作新進員工，給它具體規格：
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                <li><strong>角色：</strong>你是資深文案</li>
+                                <li><strong>受眾：</strong>30歲上班族</li>
+                                <li><strong>目的：</strong>強調快速回魂</li>
+                                <li><strong>限制：</strong>不要用新聞稿語氣</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border-t-4 border-purple-500 flex flex-col h-full">
+                    <div class="p-6 flex-grow">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4 text-purple-600 font-bold text-xl">2</div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">陷阱：旁觀者心態</h3>
+                        <p class="text-sm text-gray-500 mb-4">"寫得真爛，算了自己改。" -> 放棄訓練，團隊永遠不會進步。</p>
+                        <hr class="my-4 border-gray-100">
+                        <h4 class="text-lg font-bold text-purple-600 mb-2">解法：積極參與</h4>
+                        <p class="text-gray-600 text-sm">
+                            利用多輪推論。不要期待一步到位，要像帶新人一樣給回饋：
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                <li><strong>拆解步驟：</strong>先找關鍵字，再生成圖片。</li>
+                                <li><strong>引導修改：</strong>"語氣太生硬，換成好朋友口吻。"</li>
+                                <li><strong>自我優化：</strong>"請給我三個修改建議。"</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border-t-4 border-green-500 flex flex-col h-full">
+                    <div class="p-6 flex-grow">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4 text-green-600 font-bold text-xl">3</div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">陷阱：盲從信徒</h3>
+                        <p class="text-sm text-gray-500 mb-4">"海拔 5000 公尺的咖啡豆？AI 寫的應該沒錯吧。" -> 放棄查證責任。</p>
+                        <hr class="my-4 border-gray-100">
+                        <h4 class="text-lg font-bold text-green-600 mb-2">解法：批判檢核</h4>
+                        <p class="text-gray-600 text-sm">
+                            把 AI 當作最強酸民或事實查核員：
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                <li>"請扮演挑剔消費者找出漏洞。"</li>
+                                <li>"這會有法律風險嗎？"</li>
+                                <li>"請提供資料來源。"</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist Section: The Pilot's Responsibility -->
+    <section id="checklist" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+        <div class="absolute bottom-0 right-0 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-screen-xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-yellow-400 font-bold tracking-widest uppercase mb-2 block">Pilot Checklist</span>
+                <h2 class="text-4xl font-bold mb-6">起飛前的四大檢核</h2>
+                <p class="text-gray-300 max-w-3xl mx-auto text-lg">
+                    AI 幫你寫好了信件（例如 Elsa 的道歉信），看起來文情並茂。但在按下「發送」鍵之前，你必須以機長的身分進行最後確認。
+                </p>
+                <div class="mt-6">
+                     <button onclick="openModal('elsaModal')" class="border border-white hover:bg-white hover:text-gray-900 text-white font-medium rounded-lg text-sm px-5 py-2.5 transition-colors">
+                        查看案例：Elsa 的風險郵件
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Check 1 -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-yellow-400 transition-colors group cursor-default">
+                    <div class="flex items-center mb-4">
+                        <div class="p-2 bg-yellow-400/20 rounded-lg text-yellow-400 group-hover:bg-yellow-400 group-hover:text-gray-900 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="ml-3 text-xl font-bold">1. 權威檢核</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-2">Keyword: <strong>高度</strong></p>
+                    <p class="text-gray-300">這真的是我要說的話嗎？這種層級的事情（如肖像權爭議），只發一封 Email 夠嗎？是否該打電話？</p>
+                </div>
+
+                <!-- Check 2 -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-yellow-400 transition-colors group cursor-default">
+                    <div class="flex items-center mb-4">
+                        <div class="p-2 bg-yellow-400/20 rounded-lg text-yellow-400 group-hover:bg-yellow-400 group-hover:text-gray-900 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="ml-3 text-xl font-bold">2. 目的檢核</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-2">Keyword: <strong>解決問題</strong></p>
+                    <p class="text-gray-300">這份內容能解決問題嗎？客服罐頭語氣能安撫大客戶的怒火嗎？是否太過官方？</p>
+                </div>
+
+                <!-- Check 3 -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-red-500 transition-colors group cursor-default">
+                    <div class="flex items-center mb-4">
+                        <div class="p-2 bg-red-500/20 rounded-lg text-red-500 group-hover:bg-red-500 group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </div>
+                        <h3 class="ml-3 text-xl font-bold">3. 責任檢核</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-2">Keyword: <strong>背書</strong></p>
+                    <p class="text-gray-300 font-bold text-yellow-200">最致命的一點！</p>
+                    <p class="text-gray-300">我敢簽名嗎？AI 承認"內部疏失"你敢發？這可能直接構成法律上的自供。</p>
+                </div>
+
+                <!-- Check 4 -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-yellow-400 transition-colors group cursor-default">
+                    <div class="flex items-center mb-4">
+                        <div class="p-2 bg-yellow-400/20 rounded-lg text-yellow-400 group-hover:bg-yellow-400 group-hover:text-gray-900 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <h3 class="ml-3 text-xl font-bold">4. 事實檢核</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-2">Keyword: <strong>驗證</strong></p>
+                    <p class="text-gray-300">AI 說"廣告已下架"，真的下架了嗎？AI 不會幫你跑腿確認，你必須親自確認事實。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary / Footer -->
+    <section id="summary" class="bg-white py-16 border-t border-gray-200">
+        <div class="max-w-screen-md mx-auto text-center px-4">
+            <h2 class="text-2xl font-bold mb-4">總結：你是機長，AI 是副駕駛</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed">
+                AI 可以把你從 0 分帶到 60 分，但要分辨誰是 80 分的頂尖人才，靠的是你原本的實力與判斷力。<br>
+                Junior 的困境在於看不出風險，Senior 的價值在於能看出盲點。<br>
+                <strong>不要停止學習，不要把大腦外包。</strong>
+            </p>
+            <div class="p-6 bg-blue-50 rounded-xl border border-blue-100">
+                <p class="font-bold text-blue-800 mb-2">今日行動 Action Plan</p>
+                <div class="flex justify-center space-x-4 text-sm text-blue-700">
+                    <span class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>杜絕廢品</span>
+                    <span class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>主動對話</span>
+                    <span class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>嚴格檢核</span>
+                </div>
+            </div>
+            <p class="mt-8 text-sm text-gray-400">© 2025 HBR 共讀小聚重點筆記 | Design for Learning</p>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Nick Modal -->
+    <div id="nickModal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 backdrop-blur-sm" onclick="closeModal('nickModal')">
+        <div class="modal-content bg-white rounded-lg shadow-2xl w-full max-w-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+                <h3 class="text-xl font-bold text-gray-900">Nick 的年終自評 (AI 工作廢品範例)</h3>
+                <button onclick="closeModal('nickModal')" class="text-gray-400 hover:text-gray-900">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="bg-gray-100 p-4 rounded-md font-mono text-sm text-gray-700 mb-4">
+                    <p>"這一年來，我一直保持積極主動的工作態度，而且我在跨部門的協作上，不會把事情往外丟，是儘量讓資訊都可以對齊。日常工作裡面，我會依任務的狀況調整做事的方式，確保各項工作都不會卡住..."</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-red-600 font-bold flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        問題診斷：
+                    </p>
+                    <ul class="list-disc list-inside text-gray-600 text-sm ml-2">
+                        <li><strong>沒有職務特徵：</strong>看不出是 PM、業務還是工程師。</li>
+                        <li><strong>缺乏數據：</strong>"積極主動" 是多少專案？"確保不卡住" 是解決了什麼困難？</li>
+                        <li><strong>空話連篇：</strong>典型的 "棉花糖" 內容，好聽但沒營養。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 flex justify-end">
+                <button onclick="closeModal('nickModal')" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded text-gray-800 transition-colors">關閉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elsa Modal -->
+    <div id="elsaModal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 backdrop-blur-sm" onclick="closeModal('elsaModal')">
+        <div class="modal-content bg-white rounded-lg shadow-2xl w-full max-w-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+                <h3 class="text-xl font-bold text-gray-900">Elsa 的風險郵件 (責任檢核失敗)</h3>
+                <button onclick="closeModal('elsaModal')" class="text-gray-400 hover:text-gray-900">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6">
+                 <div class="bg-gray-100 p-4 rounded-md font-mono text-sm text-gray-700 mb-4">
+                    <p>"...關於肖像權的問題，我們深感抱歉。經確認<span class="bg-red-200 text-red-800 font-bold px-1">此次的狀況屬於內部審核程序中的個案疏失</span>，並非我方有意為之。目前相關廣告內容已全面下架..."</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-red-600 font-bold flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        致命錯誤：
+                    </p>
+                    <ul class="list-disc list-inside text-gray-600 text-sm ml-2">
+                        <li><strong>AI 腦補責任：</strong>AI 為了讓邏輯通順，自動承認是"內部疏失"。</li>
+                        <li><strong>法律風險：</strong>這句話發出去等於承認錯誤，公司可能直接面臨鉅額賠償。</li>
+                        <li><strong>缺乏政治敏感度：</strong>面對副總級別的指控，應該由更高層對接或電話溝通，而非發冷冰冰的郵件。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 flex justify-end">
+                <button onclick="closeModal('elsaModal')" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded text-gray-800 transition-colors">關閉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Modal Logic
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modals = document.querySelectorAll('.modal.active');
+                modals.forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navbar = document.getElementById('navbar-sticky');
+        
+        menuBtn.addEventListener('click', () => {
+            navbar.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const navLinks = navbar.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!navbar.classList.contains('hidden')) {
+                    navbar.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
